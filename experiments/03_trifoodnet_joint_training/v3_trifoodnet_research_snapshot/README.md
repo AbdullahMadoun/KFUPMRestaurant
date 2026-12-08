@@ -1,4 +1,4 @@
-# TriFoodNet Research Snapshot for PhD Review
+# TriFoodNet Research Snapshot
 
 TriFoodNet is a three-stage food-understanding pipeline for cafeteria-tray
 images. It combines multimodal grounding, prompt-conditioned segmentation, and

@@ -1,4 +1,4 @@
-# Experiment 07: Stage 1 Distillation Training (Cardinality-Aware Fine-Tuning)
+# Experiment 07: Stage 1 Distillation Training
 
 **Branch:** `stage1-qwen-training-code`  
 **Timeline:** Final training phase  
@@ -9,20 +9,19 @@ Fine-tuning of `Qwen2.5-VL-7B-Instruct` on the v3.2 dataset using:
 - **LoRA** (r=16, α=32) on all attention projections (q, k, v, o)
 - **Unfrozen vision encoder** (~691M additional parameters)
 - **Bbox-only JSON schema** (class-agnostic detection)
-- **Cardinality-aware structural loss** penalizing |predicted_count - true_count|
+- **Cross-entropy** on the teacher's JSON labels; evaluation tracks exact-count accuracy and overcounting next to box overlap, and checkpoints are chosen by exact count first. (A count-error loss was planned in the paper draft but not implemented.)
 
 Training setup:
 - Hardware: Single H100 SXM 80GB at bf16
 - Optimizer: AdamW, 2e-5 peak LR with cosine decay
 - Effective batch size: 16 (4 × grad_accum 4)
 - Epochs: 10 planned, ~25 min/epoch
-- Count loss weight λ = 5.0
 
 ## Key Files
 - `stage1_kcfd/` — Complete Stage 1 training module:
   - `model.py` — Model wrapper with LoRA + vision encoder unfreezing
   - `dataset.py` — v3.2 dataset loader for bbox-only training
-  - `loss.py` — **Cardinality-aware structural loss** (the paper's key contribution)
+  - `loss.py` — Cross-entropy training loss, plus an evaluation-only GIoU summary
   - `trainer.py` — Training loop with count-aware evaluation
   - `eval.py` — Evaluation with count-exact and multiset-match metrics
   - `schema.py` — JSON schema validation for VLM outputs
@@ -38,7 +37,7 @@ Training setup:
 - `STAGE1_REMOTE_RUN.md` — Remote deployment guide
 
 ## Outcome
-The distilled 7B model with cardinality-aware loss achieved:
+Numbers reported in the unfinished paper draft for the fine-tuned 7B model:
 - **86.4% dish-correct** (vs 39.4% baseline)
 - **90.3% count-exact** (vs 46.3% baseline)
 - **0.0% zero-detection rate** (vs 37.8% baseline)

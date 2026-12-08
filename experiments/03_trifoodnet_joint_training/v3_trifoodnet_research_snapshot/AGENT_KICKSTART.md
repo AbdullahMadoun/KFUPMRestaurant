@@ -488,17 +488,3 @@ All checkpoints, logs, and config snapshots will be saved under that tag automat
 
 **Zero-shot eval shows 0 classes**
 → Check `splits.json` has `held_out_class_ids` populated.
-
----
-
-## 13. Citation
-
-```bibtex
-@article{madoun2026trifoodnet,
-  title   = {TriFoodNet: A Jointly Trainable Grounding-Segmentation-Recognition
-             Pipeline for Open-World Food Item Analysis},
-  author  = {Madoun, Abdullah},
-  journal = {arXiv preprint},
-  year    = {2026}
-}
-```

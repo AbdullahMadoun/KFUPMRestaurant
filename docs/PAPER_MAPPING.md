@@ -32,8 +32,7 @@ This document maps every section of the paper **"TahamajaNet: A 72B→7B Distill
 
 | Paper Concept | Code Location |
 |---|---|
-| Structural count loss |$\hat{n} - n$| | `src/tahamajanet/stage1_kcfd/loss.py` |
-| Count loss weight λ=5.0 | `src/tahamajanet/stage1_kcfd/config.py` |
+| Structural count loss | Proposed in the draft; not implemented (`stage1_kcfd/loss.py` is cross-entropy only) |
 | Cardinality regression observation | `src/tahamajanet/losses.py` (joint training losses, pre-kcfd) |
 | Training loop with count-aware eval | `src/tahamajanet/stage1_kcfd/trainer.py` |
 
