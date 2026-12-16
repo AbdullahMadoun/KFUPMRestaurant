@@ -60,8 +60,15 @@ class PriceLookup:
     def __init__(self, price_table: Optional[Dict[str, float]] = None):
         self._table: Dict[str, float] = price_table or {}
 
-    def get_price(self, class_name: str, default: float = 0.0) -> float:
-        return self._table.get(class_name, default)
+    def get_price(self, class_name: str, default: Optional[float] = None) -> float:
+        """Price of a class. With a price table loaded, a missing class is an error."""
+        if class_name in self._table:
+            return self._table[class_name]
+        if default is not None:
+            return default
+        if not self._table:
+            return 0.0      # no table loaded: the pipeline is only being used for detection
+        raise KeyError(f"no price for class {class_name!r}")
 
     def load_json(self, path: str):
         import json

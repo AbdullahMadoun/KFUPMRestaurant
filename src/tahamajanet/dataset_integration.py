@@ -1143,6 +1143,8 @@ class JointFoodDataset(Dataset):
             mask_tensor: Optional[torch.Tensor] = None
             if item.get("mask_path"):
                 mask_img = load_mask(item["mask_path"], self.paths.batch_root)
+                if mask_img.size != image.size:  # masks may be stored smaller than the photo
+                    mask_img = mask_img.resize(image.size, Image.Resampling.NEAREST)
                 mask_img = resize_and_pad_mask(mask_img, self.image_size, scale_x, scale_y, pad_x, pad_y)
                 mask_tensor = (TF.pil_to_tensor(mask_img).float() / 255.0).squeeze(0)
             masks.append(mask_tensor)

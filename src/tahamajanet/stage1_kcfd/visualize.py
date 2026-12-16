@@ -8,7 +8,7 @@ from typing import Any, Iterable, List, Sequence
 
 from PIL import Image, ImageDraw, ImageFont
 
-from .bbox_canonical import get_bbox_scale_factor, load_image_at_v3_resolution, scale_bbox
+from .bbox_canonical import load_image_at_v3_resolution, scale_bbox
 from .config import CANONICAL_STAGE1_SPLIT_SEED, STAGE1_PROMPT, Stage1Config
 from .dataset import Stage1KCFDDataset
 from .eval import generate_text
@@ -89,7 +89,8 @@ def _scaled_gt_items(example: dict, export_root: Path) -> List[Stage1Item]:
     raw_items = example["raw_items"]
     if not raw_items:
         return []
-    sx, sy = get_bbox_scale_factor(raw_items[0], export_root)
+    full = load_image_at_v3_resolution(raw_items[0], export_root)
+    sx, sy = full.width / example["image"].width, full.height / example["image"].height
     scaled: List[Stage1Item] = []
     for item in example["items"]:
         scaled.append(Stage1Item(name=item.name, bbox=scale_bbox(item.bbox, sx, sy), descriptor=item.descriptor))

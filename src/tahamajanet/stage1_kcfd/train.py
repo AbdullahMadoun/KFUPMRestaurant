@@ -13,7 +13,7 @@ import torch
 from .config import CANONICAL_STAGE1_SPLIT_SEED, Stage1Config
 from .dataset import build_datasets_from_config, incomplete_export_counts, preflight_stage1_kcfd_export
 from .eval import Stage1Evaluator
-from .model import ModelConfig, build_model_and_processor, trainable_parameter_summary
+from .model import ModelConfig, build_model_and_processor, find_vision_module, load_stage1_checkpoint, trainable_parameter_summary
 from .trainer import Stage1Trainer, TrainingConfig, save_json
 from .visualize import Stage1Visualizer
 
@@ -53,6 +53,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--skip-preflight-gate", action="store_true")
     parser.add_argument("--allow-incomplete-export", action="store_true")
     parser.add_argument("--preflight-only", action="store_true")
+    start = parser.add_mutually_exclusive_group()
+    start.add_argument("--resume-from", default=None,
+                       help="checkpoints/epoch_NNN of an interrupted run; continues it with optimizer and schedule")
+    start.add_argument("--init-from", default=None,
+                       help="checkpoint directory to take weights from; starts a new run")
     return parser.parse_args()
 
 
@@ -92,6 +97,11 @@ def fail_on_incomplete_export(stats: Dict[str, Any], *, allow: bool) -> None:
         )
 
 
+def count_vision_parameters(model) -> int:
+    vision = find_vision_module(model)
+    return 0 if vision is None else sum(parameter.numel() for parameter in vision.parameters())
+
+
 def main() -> None:
     args = parse_args()
     set_seed(args.seed)
@@ -111,6 +121,8 @@ def main() -> None:
         allow_incomplete_export=args.allow_incomplete_export,
         train_max_images=args.train_max_images,
         eval_max_samples=args.eval_max_samples,
+        min_pixels=args.min_pixels,
+        max_pixels=args.max_pixels,
     )
 
     preflight_stats = preflight_stage1_kcfd_export(
@@ -151,8 +163,14 @@ def main() -> None:
         max_new_tokens=args.max_new_tokens,
         output_dir=args.output_dir,
         run_name=args.run_name,
+        resume_from=args.resume_from,
     )
-    model, processor, vision_params = build_model_and_processor(model_config)
+    weights_from = args.resume_from or args.init_from
+    if weights_from:
+        model, processor = load_stage1_checkpoint(weights_from, model_config=model_config, is_trainable=True)
+        vision_params = 0 if args.freeze_vision else count_vision_parameters(model)
+    else:
+        model, processor, vision_params = build_model_and_processor(model_config)
     model_summary = trainable_parameter_summary(model)
     model_summary["vision_params_unfrozen"] = float(vision_params)
 

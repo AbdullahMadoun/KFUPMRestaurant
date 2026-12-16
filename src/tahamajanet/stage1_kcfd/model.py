@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from contextlib import nullcontext
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, Iterable, Optional
 
@@ -19,15 +20,11 @@ class ModelConfig:
     min_pixels: int | None = None
     max_pixels: int | None = 1280 * 28 * 28
     attn_implementation: str | None = None
-    lora_target_modules: list[str] = field(default_factory=lambda: [
-        "q_proj",
-        "k_proj",
-        "v_proj",
-        "o_proj",
-        "gate_proj",
-        "up_proj",
-        "down_proj",
-    ])
+    # Language model only. A plain name list also matches the vision MLP layers
+    # (gate/up/down_proj), which are already trained directly.
+    lora_target_modules: str = (
+        r"(?!.*(?:visual|vision)).*\.(?:q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)"
+    )
     unfreeze_vision: bool = True
 
 
@@ -82,6 +79,32 @@ def unfreeze_vision_encoder(model: torch.nn.Module) -> int:
         parameter.requires_grad = True
         count += parameter.numel()
     return count
+
+
+def prepare_for_training(model: torch.nn.Module, config: ModelConfig) -> int:
+    """Unfreeze vision, keep trainable weights in float32, set up checkpointing.
+
+    AdamW steps near 1e-4 are often smaller than the spacing between bfloat16
+    values, so updates to bf16 weights round away. The forward pass still runs
+    in bf16 through autocast.
+    """
+    vision_params = unfreeze_vision_encoder(model) if config.unfreeze_vision else 0
+    for parameter in model.parameters():
+        if parameter.requires_grad and parameter.is_floating_point():
+            parameter.data = parameter.data.float()
+    if config.gradient_checkpointing:
+        model.gradient_checkpointing_enable()
+        if hasattr(model, "enable_input_require_grads"):
+            model.enable_input_require_grads()
+        if hasattr(model.config, "use_cache"):
+            model.config.use_cache = False
+    return vision_params
+
+
+def autocast_for(device: torch.device):
+    if device.type != "cuda":
+        return nullcontext()
+    return torch.autocast(device_type="cuda", dtype=torch.bfloat16)
 
 
 def trainable_parameter_summary(model: torch.nn.Module) -> Dict[str, float]:
@@ -158,6 +181,9 @@ def load_stage1_checkpoint(
         model_kwargs["attn_implementation"] = config.attn_implementation
     base = Qwen2_5_VLForConditionalGeneration.from_pretrained(config.model_id, **model_kwargs)
     model = PeftModel.from_pretrained(base, adapter_dir, is_trainable=is_trainable)
+    if is_trainable:
+        # Before the vision weights load, so they are restored at full precision.
+        prepare_for_training(model, config)
     vision_params_saved = int(manifest.get("vision_params_saved", 0) or 0)
     if vision_params_saved > 0 and not vision_path.exists():
         raise FileNotFoundError(f"checkpoint manifest requires vision state, but it is missing: {vision_path}")
@@ -201,22 +227,17 @@ def build_model_and_processor(config: ModelConfig):
     model = Qwen2_5_VLForConditionalGeneration.from_pretrained(config.model_id, **model_kwargs)
     if device_map is None:
         model.to(torch.device("cuda" if torch.cuda.is_available() else "cpu"))
-    if config.gradient_checkpointing:
-        model.gradient_checkpointing_enable()
-        if hasattr(model.config, "use_cache"):
-            model.config.use_cache = False
 
     lora_config = LoraConfig(
         task_type=TaskType.CAUSAL_LM,
         r=config.lora_r,
         lora_alpha=config.lora_alpha,
         lora_dropout=config.lora_dropout,
-        target_modules=list(config.lora_target_modules),
+        target_modules=config.lora_target_modules,
         bias="none",
     )
     model = get_peft_model(model, lora_config)
-    vision_params = unfreeze_vision_encoder(model) if config.unfreeze_vision else 0
-    return model, processor, vision_params
+    return model, processor, prepare_for_training(model, config)
 
 
 def tensor_batch_to_device(batch: Dict[str, Any], device: torch.device | str) -> Dict[str, Any]:

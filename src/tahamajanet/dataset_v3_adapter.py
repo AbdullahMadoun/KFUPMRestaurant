@@ -48,6 +48,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional
 
+from PIL import Image
+
+from stage1_kcfd.frozen_split import load_frozen_split
+
 
 @dataclass
 class AdapterData:
@@ -272,6 +276,7 @@ class V3ExportAdapter:
                 bbox = list(raw.get("bbox") or [])
                 if len(bbox) != 4:
                     continue
+                bbox = self._box_in_photo_pixels(bbox, raw, image_width, image_height)
                 item = {
                     # ── required by legacy callers ──
                     "bbox": [float(v) for v in bbox],
@@ -334,7 +339,26 @@ class V3ExportAdapter:
 
     # ── internal: splits (compute once, persist alongside dataset) ───────────
 
+    def _box_in_photo_pixels(self, bbox, raw, image_width, image_height):
+        """Exported boxes are in the mask's pixels (longest side at most 1024), not the photo's."""
+        mask_path = raw.get("mask_path")
+        if not (mask_path and image_width and image_height):
+            return bbox
+        path = self.export_root / str(mask_path)
+        if not path.exists():
+            return bbox
+        with Image.open(path) as mask:
+            sx, sy = image_width / mask.width, image_height / mask.height
+        return [bbox[0] * sx, bbox[1] * sy, bbox[2] * sx, bbox[3] * sy]
+
     def _load_or_compute_splits(self, image_rows: List[dict]) -> Dict[str, str]:
+        frozen = load_frozen_split(
+            self.splits_path,
+            dataset_hash=self.dataset_hash,
+            image_ids=[str(row["image_id"]) for row in image_rows],
+        )
+        if frozen is not None:
+            return frozen
         if self.splits_path.exists():
             with self.splits_path.open("r", encoding="utf-8") as f:
                 payload = json.load(f)

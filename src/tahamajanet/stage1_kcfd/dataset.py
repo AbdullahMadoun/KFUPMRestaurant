@@ -13,6 +13,8 @@ from PIL import Image
 from torch.utils.data import Dataset
 
 from .bbox_canonical import load_image_at_mask_resolution
+from .frame import scale_box, to_model_frame
+from .frozen_split import is_frozen_split, load_frozen_split
 from .config import STAGE1_PROMPT, Stage1Config, Stage1KCFDConfig
 from .qwen_io import build_assistant_conversation, build_user_conversation, processor_batch
 from .schema import Stage1Item, Stage1Target, normalize_text, target_to_json, target_to_payload
@@ -70,7 +72,9 @@ def _name_for_item(row: dict) -> str:
 
 
 def _descriptor_for_item(row: dict) -> str:
-    return normalize_text(row.get("description") or row.get("vlm_description"))
+    # In the v3 export "description" is overwritten with the class name (manifest
+    # name_policy), so the visual words only survive in "vlm_description".
+    return normalize_text(row.get("vlm_description") or row.get("description"))
 
 
 def _bbox_frame_stats(root: Path, rows: Sequence[dict]) -> Dict[str, int]:
@@ -165,14 +169,19 @@ def _format_bbox_for_json(bbox: Sequence[float]) -> List[int | float]:
     ]
 
 
-def _target_from_items(items: Sequence[dict], *, frame_size: tuple[int, int] | None = None) -> Stage1Target:
+def _target_from_items(
+    items: Sequence[dict],
+    *,
+    frame_size: tuple[int, int] | None = None,
+    scale: tuple[float, float] = (1.0, 1.0),
+) -> Stage1Target:
     target_items: List[Stage1Item] = []
     for row in sorted(items, key=_bbox_center):
         name = _name_for_item(row)
         descriptor = _descriptor_for_item(row)
         if not name or not descriptor:
             continue
-        bbox = _clamp_bbox_to_frame(row["bbox"], frame_size)
+        bbox = [round(v) for v in _clamp_bbox_to_frame(scale_box(row["bbox"], scale), frame_size)]
         target_items.append(
             Stage1Item(
                 name=name,
@@ -410,6 +419,9 @@ def _load_or_compute_split_ids(samples: Sequence[Stage1ImageSample], config: Sta
         "method": SPLIT_METHOD,
     }
     current_ids = {sample.image_id for sample in samples}
+    frozen = load_frozen_split(path, dataset_hash=dataset_hash, image_ids=current_ids)
+    if frozen is not None:
+        return frozen
     if path.exists():
         payload = read_json(path)
         mapping = {str(key): str(value) for key, value in (payload.get("split_mapping") or {}).items()}
@@ -465,7 +477,8 @@ class Stage1KCFDDataset(Dataset):
         if bad and not config.allow_incomplete_export:
             raise ValueError(f"export has incomplete Stage 1 training data: {bad}")
         split_mapping = _split_image_ids(all_samples, config, self.manifest)
-        if config.reference_policy == "train":
+        # A frozen split is never edited: moving reference photos would undo its grouping.
+        if config.reference_policy == "train" and not is_frozen_split(_default_splits_path(config, self.manifest)):
             ref_images = {str(row["src_image_id"]) for row in self.rows if _is_reference(row)}
             for image_id in ref_images:
                 if image_id in split_mapping:
@@ -485,7 +498,10 @@ class Stage1KCFDDataset(Dataset):
         sample = self.samples[index]
         first = sorted(sample.items, key=lambda item: int(item.get("src_item_index", 0) or 0))[0]
         image = load_image_at_mask_resolution(first, self.export_root)
-        target = _target_from_items(sample.items, frame_size=image.size)
+        image, scale = to_model_frame(
+            image, min_pixels=self.config.min_pixels, max_pixels=self.config.max_pixels
+        )
+        target = _target_from_items(sample.items, frame_size=image.size, scale=scale)
         return {
             "image": image,
             "image_id": sample.image_id,

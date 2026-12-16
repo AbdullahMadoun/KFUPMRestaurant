@@ -40,9 +40,14 @@ def _try_batch(model, dataset, collator, batch_size: int) -> Dict[str, Any]:
     model.train()
     model.zero_grad(set_to_none=True)
     device = first_parameter_device(model)
-    loss = forward_ce_loss(model, batch, device)
-    loss.backward()
-    model.zero_grad(set_to_none=True)
+    # Two passes: the AdamW moments exist only after the first step, and real
+    # training holds them during every later backward. lr=0 leaves weights as they are.
+    optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=0.0, weight_decay=0.0)
+    for _ in range(2):
+        loss = forward_ce_loss(model, batch, device)
+        loss.backward()
+        optimizer.step()
+        optimizer.zero_grad(set_to_none=True)
     peak_gb = 0.0
     reserved_gb = 0.0
     if torch.cuda.is_available():
@@ -69,6 +74,8 @@ def main() -> None:
         expected_hash=args.expected_hash,
         allow_incomplete_export=False,
         train_max_images=max(args.num_samples, max(candidates)),
+        min_pixels=args.min_pixels,
+        max_pixels=args.max_pixels,
     )
     dataset = Stage1KCFDDataset(data_config)
     model, processor, _ = build_model_and_processor(
@@ -82,7 +89,7 @@ def main() -> None:
     collator = Stage1Collator(processor, prompt=data_config.prompt)
 
     results: List[Dict[str, Any]] = []
-    selected = 1
+    selected = 0
     for batch_size in candidates:
         if len(dataset) < batch_size:
             continue
@@ -103,6 +110,9 @@ def main() -> None:
                 results.append({"ok": False, "batch_size": batch_size, "error": "OOM", "detail": text[:300]})
             else:
                 raise
+
+    if not selected:
+        raise SystemExit(f"no candidate batch size fits on this GPU: {json.dumps(results)}")
 
     payload = {
         "selected_per_device_batch_size": selected,

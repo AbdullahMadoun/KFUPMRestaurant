@@ -35,16 +35,5 @@ def processor_batch(
         )
         for conversation in conversations
     ]
-    try:
-        from qwen_vl_utils import process_vision_info
-
-        image_inputs, video_inputs = process_vision_info(list(conversations))
-        return processor(
-            text=texts,
-            images=image_inputs,
-            videos=video_inputs,
-            return_tensors="pt",
-            padding=True,
-        )
-    except Exception:
-        return processor(text=texts, images=list(fallback_images), return_tensors="pt", padding=True)
+    # Images are already in the model frame (see frame.py), so they go straight in.
+    return processor(text=texts, images=list(fallback_images), return_tensors="pt", padding=True)

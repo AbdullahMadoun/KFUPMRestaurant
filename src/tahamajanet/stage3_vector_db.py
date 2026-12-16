@@ -47,6 +47,8 @@ What this module deliberately does NOT do
 """
 from __future__ import annotations
 
+import json
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
@@ -56,6 +58,17 @@ import torch.nn as nn
 import torch.nn.functional as F
 from PIL import Image
 from transformers import AutoImageProcessor, AutoModel
+
+
+def slugify(name: str) -> str:
+    """Folder name used by the v3 export, e.g. 'soda can (top view)' -> 'soda_can_top_view'."""
+    return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
+
+
+def _slugs_from_export(path: Path) -> Dict[str, str]:
+    if not path.is_file():
+        return {}
+    return {c["display_name"]: c["slug"] for c in json.loads(path.read_text(encoding="utf-8"))}
 
 
 @dataclass
@@ -125,18 +138,22 @@ class FoodVectorDB(nn.Module):
                 f"reference_root not found: {self.reference_root}. "
                 f"Vector DB needs reference/<class_slug>/*.jpg per class."
             )
+        slugs = _slugs_from_export(self.reference_root.parent / "classes.json")
         for class_name in self.class_names:
-            # class folders may be slugs (rice) OR display names (rice). Try both.
-            slug = class_name.lower().replace(" ", "_").replace("/", "_")
-            for cand in (slug, class_name):
-                d = self.reference_root / cand
-                if d.is_dir():
-                    images = sorted([p for p in d.iterdir()
-                                     if p.suffix.lower() in (".jpg", ".jpeg", ".png", ".bmp", ".webp")])
-                    out[class_name] = images
+            for cand in (slugs.get(class_name), class_name, slugify(class_name)):
+                if cand and (self.reference_root / cand).is_dir():
+                    out[class_name] = sorted(
+                        p for p in (self.reference_root / cand).iterdir()
+                        if p.suffix.lower() in (".jpg", ".jpeg", ".png", ".bmp", ".webp")
+                        and not p.name.startswith("._")
+                    )
                     break
             else:
                 out[class_name] = []
+        missing = [name for name, paths in out.items() if not paths]
+        if missing:
+            # An all-zero prototype can never be predicted, so this must not pass silently.
+            raise FileNotFoundError(f"no reference images under {self.reference_root} for: {missing}")
         return out
 
     @torch.inference_mode()

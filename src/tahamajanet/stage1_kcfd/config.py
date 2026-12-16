@@ -36,6 +36,8 @@ class Stage1Config:
     train_max_images: int = 0
     eval_max_samples: int = 0
     prompt: str = STAGE1_PROMPT
+    min_pixels: int | None = None
+    max_pixels: int | None = 1280 * 28 * 28
 
     def __post_init__(self) -> None:
         self.export_root = Path(self.export_root)

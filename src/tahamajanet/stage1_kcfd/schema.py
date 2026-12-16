@@ -84,9 +84,24 @@ def target_to_json(target: Stage1Target) -> str:
 
 
 def parse_prediction(text: str) -> Tuple[bool, Stage1Target, str]:
+    """Return (strictly_valid, target, error).
+
+    A ```json fence makes the output not strictly valid, but its boxes still
+    count. Scoring fenced output as "no detections" would unfairly zero an
+    untuned baseline model.
+    """
     try:
         parsed = parse_stage1_target(text)
         return True, parsed, ""
+    except Exception:
+        pass
+    fenced = re.search(r"```(?:json)?\s*(.*?)\s*```", text, flags=re.DOTALL | re.IGNORECASE)
+    try:
+        if fenced is None:
+            parsed = parse_stage1_target(text)
+        else:
+            parsed = parse_stage1_target(fenced.group(1))
+        return False, parsed, "Fenced"
     except Exception as exc:
         return False, Stage1Target(items=[]), exc.__class__.__name__
 

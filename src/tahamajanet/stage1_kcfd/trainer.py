@@ -15,7 +15,7 @@ from torch.utils.tensorboard import SummaryWriter
 from transformers import get_cosine_schedule_with_warmup
 
 from .loss import eval_loss_summary
-from .model import first_parameter_device, model_input_tensors, tensor_batch_to_device
+from .model import autocast_for, first_parameter_device, model_input_tensors, tensor_batch_to_device
 from .model import save_vision_encoder_state
 
 
@@ -35,6 +35,7 @@ class TrainingConfig:
     max_new_tokens: int = 512
     output_dir: str = "outputs/stage1_kcfd"
     run_name: Optional[str] = None
+    resume_from: Optional[str] = None
 
     def __post_init__(self) -> None:
         if self.epochs <= 0:
@@ -74,7 +75,8 @@ def log_image_file(writer: SummaryWriter, tag: str, path: Path, step: int) -> No
 
 def forward_ce_loss(model, batch: Dict[str, Any], device: torch.device) -> torch.Tensor:
     batch = tensor_batch_to_device(batch, device)
-    outputs = model(**model_input_tensors(batch))
+    with autocast_for(device):
+        outputs = model(**model_input_tensors(batch))
     return outputs.loss
 
 
@@ -85,6 +87,13 @@ def evaluate_ce_loss(model, loader: DataLoader, device: torch.device) -> float:
     for batch in loader:
         losses.append(float(forward_ce_loss(model, batch, device).detach().cpu()))
     return sum(losses) / max(len(losses), 1)
+
+
+def accumulation_window(step: int, total: int, accumulation: int) -> int:
+    """Micro-batches in this step's update; the last window of an epoch can be short."""
+    accumulation = max(accumulation, 1)
+    start = ((step - 1) // accumulation) * accumulation
+    return min(accumulation, total - start)
 
 
 class Stage1Trainer:
@@ -142,6 +151,37 @@ class Stage1Trainer:
         save_json(path / "checkpoint_manifest.json", manifest)
         save_json(path / "metrics.json", {**metrics, "vision_params_saved": vision_params_saved})
 
+    def _save_state(self, optimizer, scheduler, epoch: int, global_step: int, best_score) -> None:
+        """Full training state, latest epoch only. Written to a temp file first."""
+        path = self.run_dir / "checkpoints" / "training_state.pt"
+        temp = path.with_suffix(".tmp")
+        torch.save({
+            "epoch": epoch,
+            "global_step": global_step,
+            "best_score": list(best_score),
+            "optimizer": optimizer.state_dict(),
+            "scheduler": scheduler.state_dict(),
+            "torch_rng": torch.get_rng_state(),
+            "cuda_rng": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else [],
+        }, temp)
+        temp.replace(path)
+
+    def _load_state(self, optimizer, scheduler):
+        checkpoint = Path(self.config.resume_from)
+        path = checkpoint.parent / "training_state.pt"
+        state = torch.load(path, map_location="cpu", weights_only=True)
+        if checkpoint.name != f"epoch_{state['epoch']:03d}":
+            raise ValueError(
+                f"{path} holds epoch {state['epoch']}, but --resume-from points at {checkpoint.name}. "
+                "Resume from the latest epoch, or use --init-from to start a new run from these weights."
+            )
+        optimizer.load_state_dict(state["optimizer"])
+        scheduler.load_state_dict(state["scheduler"])
+        torch.set_rng_state(state["torch_rng"])
+        if state["cuda_rng"] and torch.cuda.is_available():
+            torch.cuda.set_rng_state_all(state["cuda_rng"])
+        return int(state["epoch"]), int(state["global_step"]), tuple(state["best_score"])
+
     def train(self) -> Path:
         self.run_dir.mkdir(parents=True, exist_ok=True)
         save_json(self.run_dir / "trainer_config.json", asdict(self.config))
@@ -165,14 +205,17 @@ class Stage1Trainer:
         device = first_parameter_device(self.model)
         best_score = (-1.0, -1.0, -1.0)
         global_step = 0
+        last_epoch = 0
+        if self.config.resume_from:
+            last_epoch, global_step, best_score = self._load_state(optimizer, scheduler)
         optimizer.zero_grad(set_to_none=True)
 
-        for epoch in range(1, self.config.epochs + 1):
+        for epoch in range(last_epoch + 1, self.config.epochs + 1):
             self.model.train()
             running_loss = 0.0
             for step, batch in enumerate(train_loader, start=1):
                 loss = forward_ce_loss(self.model, batch, device)
-                (loss / max(self.config.gradient_accumulation_steps, 1)).backward()
+                (loss / accumulation_window(step, len(train_loader), self.config.gradient_accumulation_steps)).backward()
                 running_loss += float(loss.detach().cpu())
 
                 if step % self.config.gradient_accumulation_steps == 0 or step == len(train_loader):
@@ -215,6 +258,7 @@ class Stage1Trainer:
                 if score > best_score:
                     best_score = score
                     self._save_checkpoint("best", {"epoch": epoch, **metrics})
+            self._save_state(optimizer, scheduler, epoch, global_step, best_score)
 
             if (
                 self.visualizer is not None

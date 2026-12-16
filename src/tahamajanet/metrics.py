@@ -14,6 +14,8 @@ Evaluation metrics for TriFoodNet research runs.
 
 from __future__ import annotations
 
+import random
+from collections import Counter
 from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Sequence
 
@@ -152,6 +154,57 @@ def mean_iou(
                 image_scores.append(best_score)
         per_image_scores.append(sum(image_scores) / max(len(gt_masks), 1))
     return sum(per_image_scores) / max(len(per_image_scores), 1)
+
+
+def tray_metrics(
+    pred_classes: Sequence[Sequence[str]],
+    gt_classes: Sequence[Sequence[str]],
+) -> Dict[str, List[float]]:
+    """Per-tray scores on class multisets (what gets billed), ignoring box quality.
+
+    dish_correct : 1 if predicted and true multisets are identical.
+    count_exact  : 1 if only the number of items agrees.
+    item_recall  : share of true items that are matched (1.0 for an empty tray).
+    """
+    if len(pred_classes) != len(gt_classes):
+        raise ValueError(f"{len(pred_classes)} predictions for {len(gt_classes)} trays")
+    out: Dict[str, List[float]] = {"dish_correct": [], "count_exact": [], "item_recall": []}
+    for pred, gt in zip(pred_classes, gt_classes):
+        p, g = Counter(pred), Counter(gt)
+        out["dish_correct"].append(float(p == g))
+        out["count_exact"].append(float(len(pred) == len(gt)))
+        out["item_recall"].append(sum((p & g).values()) / len(gt) if gt else 1.0)
+    return out
+
+
+def bootstrap_mean(
+    values: Sequence[float],
+    groups: Sequence[object] | None = None,
+    *,
+    samples: int = 2000,
+    seed: int = 0,
+) -> tuple[float, float, float]:
+    """(mean, low, high) with a 95% percentile interval.
+
+    Pass `groups` (for example the burst a frame came from) to resample whole
+    groups: frames of one tray are not independent evidence.
+    """
+    if not values:
+        raise ValueError("no values")
+    keys = list(range(len(values))) if groups is None else list(groups)
+    if len(keys) != len(values):
+        raise ValueError("groups and values differ in length")
+    buckets: Dict[object, List[float]] = {}
+    for key, value in zip(keys, values):
+        buckets.setdefault(key, []).append(float(value))
+    pools = list(buckets.values())
+    rng = random.Random(seed)
+    means = []
+    for _ in range(samples):
+        drawn = [value for _ in pools for value in rng.choice(pools)]
+        means.append(sum(drawn) / len(drawn))
+    means.sort()
+    return sum(values) / len(values), means[int(0.025 * samples)], means[int(0.975 * samples) - 1]
 
 
 @dataclass

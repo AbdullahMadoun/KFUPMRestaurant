@@ -28,7 +28,7 @@ forward(...)       → CausalLMOutputWithPast  (loss computed if labels given)
 from __future__ import annotations
 import json
 import re
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import torch
 import torch.nn as nn
@@ -110,6 +110,8 @@ class QwenGrounder(nn.Module):
             **load_kwargs,
         )
         self.processor = AutoProcessor.from_pretrained(model_name)
+        # Batched generation continues from the last position, so padding must be on the left.
+        self.processor.tokenizer.padding_side = "left"
 
         if gradient_checkpointing:
             self.base_model.gradient_checkpointing_enable()
@@ -214,7 +216,7 @@ class QwenGrounder(nn.Module):
             padding=True,
         ).to(self.model.device)
 
-        gen_kwargs: Dict[str, Any] = {"max_new_tokens": max_new_tokens}
+        gen_kwargs: Dict[str, Any] = {"max_new_tokens": max_new_tokens, "use_cache": True}
         if temperature == 0.0:
             gen_kwargs.update({"do_sample": False})
         else:
@@ -241,7 +243,10 @@ class QwenGrounder(nn.Module):
     def load_lora(self, path: str):
         if HAS_PEFT:
             from peft import PeftModel
-            self.model = PeftModel.from_pretrained(self.base_model, path)
+            # get_peft_model edits base_model in place; strip that adapter first,
+            # otherwise the loaded one is stacked on top of it.
+            base = self.model.unload() if isinstance(self.model, PeftModel) else self.base_model
+            self.model = PeftModel.from_pretrained(base, path, is_trainable=self.training)
         else:
             self.model.load_state_dict(torch.load(path, map_location="cpu"))
 

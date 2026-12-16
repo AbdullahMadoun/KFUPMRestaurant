@@ -9,7 +9,7 @@ import numpy as np
 import torch
 from scipy.optimize import linear_sum_assignment
 
-from .model import first_parameter_device, model_input_tensors, tensor_batch_to_device
+from .model import autocast_for, first_parameter_device, model_input_tensors, tensor_batch_to_device
 from .qwen_io import build_user_conversation, processor_batch
 from .schema import Stage1Item, Stage1Target, descriptor_word_count, parse_prediction, target_to_payload
 
@@ -158,8 +158,13 @@ def average_metrics(rows: Sequence[Dict[str, float]]) -> Dict[str, float]:
 def generate_text(model, processor, image, prompt: str, *, max_new_tokens: int) -> str:
     message = build_user_conversation(image, prompt)
     inputs = processor_batch(processor, [message], add_generation_prompt=True, fallback_images=[image])
-    inputs = tensor_batch_to_device(dict(inputs), first_parameter_device(model))
-    output_ids = model.generate(**model_input_tensors(inputs), max_new_tokens=max_new_tokens, do_sample=False)
+    device = first_parameter_device(model)
+    inputs = tensor_batch_to_device(dict(inputs), device)
+    # Training turns the cache off; without it every token re-reads the whole image.
+    with autocast_for(device):
+        output_ids = model.generate(
+            **model_input_tensors(inputs), max_new_tokens=max_new_tokens, do_sample=False, use_cache=True
+        )
     generated = output_ids[:, inputs["input_ids"].shape[1]:]
     return processor.batch_decode(generated, skip_special_tokens=True)[0].strip()
 
