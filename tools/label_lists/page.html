@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Label dishes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px system-ui;background:#f5f4f0;color:#222}
+header{display:flex;gap:16px;align-items:center;padding:10px 18px;background:#fff;border-bottom:1px solid #ddd}
+header b{font-size:17px}#bar{flex:1;height:8px;background:#e5e3dc;border-radius:4px}#fill{height:8px;background:#2f6f4f;border-radius:4px;width:0}
+main{display:grid;grid-template-columns:minmax(0,1fr) 560px;gap:18px;padding:18px;height:calc(100vh - 54px)}
+#left{background:#000;border-radius:8px;min-height:0;display:flex;align-items:center;justify-content:center}#photo{max-width:100%;max-height:100%}
+#right{overflow:auto}#dishes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dish{display:flex;background:#fff;border:1px solid #ccc;border-radius:6px;overflow:hidden}.dish.on{background:#dcefe3;border-color:#2f6f4f}
+.dish button{border:0;background:none;font:inherit;cursor:pointer;padding:8px}.dish .add{flex:1;text-align:left}.dish .n{padding:8px 4px;font-weight:700}
+.dish .less{width:34px;visibility:hidden}.dish.on .less{visibility:visible}
+input[type=text]{width:100%;padding:8px;font:inherit;border:1px solid #bbb;border-radius:6px;margin-top:4px}
+label{display:block;margin-top:10px}.check{margin-top:6px}#nav{display:flex;gap:8px;margin:14px 0}
+#nav button,#start button{padding:10px 16px;font:inherit;border-radius:6px;border:1px solid #888;background:#fff;cursor:pointer}
+#save{background:#2f6f4f!important;color:#fff;flex:1;font-weight:600!important}#msg{color:#a3230f;min-height:20px}
+#start{max-width:620px;margin:50px auto;background:#fff;padding:28px;border-radius:10px;line-height:1.5}
+@media(max-width:1000px){main{grid-template-columns:1fr;height:auto}#left{height:50vh}}
+</style>
+<div id="start"><h2>List the dishes in each photo</h2>
+<ul><li>Count every separate food or drink that you can see on the main plate.</li>
+<li>One dish is one item, however many pieces it has. Four koftas served together count as 1.</li>
+<li>Two different kinds of rice on one plate count as 2.</li>
+<li>Count a lemon slice as "lemon". We can ignore it later.</li>
+<li>Vegetables cooked into a dish are part of it. A separate pile of vegetables is its own item.</li>
+<li>Ignore neighbouring plates, and tick "More than one plate".</li>
+<li>If a dish is not in the list, type its name. Do not pick the nearest match.</li></ul>
+<p>These rules are a first version. Work alone, and do not look at the old labels.</p>
+<label>Your short name (letters and numbers)<input type="text" id="who" maxlength="30"></label><p id="smsg" style="color:#a3230f"></p><button id="go">Start</button></div>
+<div id="app" hidden><header><b id="pos"></b><div id="bar"><div id="fill"></div></div><span id="count"></span></header>
+<main><div id="left"><img id="photo" alt="Plate to label"></div><div id="right"><div id="dishes"></div>
+<label>Dish not in the list (separate with commas)<input type="text" id="other" maxlength="300"></label>
+<label class="check"><input type="checkbox" data-f="private"> Shows a person, hand, card or name</label>
+<label class="check"><input type="checkbox" data-f="more_than_one_plate"> More than one plate</label>
+<label class="check"><input type="checkbox" data-f="unclear"> I am not sure about this photo</label>
+<label class="check"><input type="checkbox" id="empty"> No food or drink</label>
+<label>Note (optional)<input type="text" id="note" maxlength="500"></label>
+<div id="nav"><button id="back">Back</button><button id="save">Save and next (Enter)</button></div><div id="msg"></div></div></main></div>
+<script>
+const $=i=>document.getElementById(i);let who,dishes,total,done,i=0,counts={},t0=0,busy=false;
+$('go').onclick=async()=>{who=$('who').value.trim();const r=await fetch('/setup?who='+encodeURIComponent(who));
+ if(!r.ok){$('smsg').textContent='Use only letters, numbers, - or _.';return}
+ ({dishes,total,done}=await r.json());$('start').hidden=true;$('app').hidden=false;
+ for(const d of dishes){const e=document.createElement('div');e.className='dish';e.dataset.s=d.slug;
+  const add=document.createElement('button');add.className='add';add.textContent=d.name;add.onclick=()=>change(d.slug,1);
+  const n=document.createElement('span');n.className='n';const less=document.createElement('button');less.className='less';less.textContent='−';less.setAttribute('aria-label','Remove one '+d.name);less.onclick=()=>change(d.slug,-1);
+  e.append(add,n,less);$('dishes').append(e)}
+ i=0;while(i<total-1&&done[i])i++;show()};
+$('who').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+function change(s,k){counts[s]=Math.min(20,(counts[s]||0)+k);if(counts[s]<1)delete counts[s];if(Object.keys(counts).length)$('empty').checked=false;paint()}
+function paint(){for(const e of document.querySelectorAll('.dish')){const c=counts[e.dataset.s]||0;e.classList.toggle('on',c>0);e.querySelector('.n').textContent=c||''}}
+function show(){const d=done[i]||{};counts={...(d.counts||{})};$('other').value=d.other||'';$('note').value=d.note||'';$('empty').checked=!!d.empty;
+ document.querySelectorAll('[data-f]').forEach(c=>c.checked=(d.flags||[]).includes(c.dataset.f));
+ $('photo').src='/photo/'+i;const n=Object.keys(done).length;$('pos').textContent=`Photo ${i+1} of ${total}`;$('count').textContent=n+' done';$('fill').style.width=100*n/total+'%';
+ $('msg').textContent=n===total?'All photos are done. Thank you.':'';$('right').scrollTop=0;paint();t0=performance.now();document.activeElement.blur()}
+$('back').onclick=()=>{if(i&&!busy){i--;show()}};
+$('save').onclick=async()=>{if(busy)return;busy=true;try{
+ const rec={who,index:i,counts,other:$('other').value,note:$('note').value,empty:$('empty').checked,flags:[...document.querySelectorAll('[data-f]:checked')].map(c=>c.dataset.f),seconds:(performance.now()-t0)/1000};
+ if(rec.empty&&(Object.keys(counts).length||rec.other.trim())){$('msg').textContent='"No food or drink" is ticked, but dishes are listed.';return}
+ const r=await fetch('/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)});
+ if(!r.ok){const e=(await r.json()).error;$('msg').textContent=e==='no answer given'?'Choose a dish, type one, or tick a box.':'Not saved: '+e;return}
+ done[i]=rec;if(i<total-1)i++;show()}catch(e){$('msg').textContent='Not saved. Is the labelling program still running?'}finally{busy=false}};
+document.onkeydown=e=>{if(e.key==='Enter'&&!$('app').hidden&&e.target.id!=='back'){e.preventDefault();if(!e.repeat)$('save').click()}};
+</script></html>

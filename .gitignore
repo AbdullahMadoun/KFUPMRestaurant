@@ -2,3 +2,9 @@ paper/paper.pdf
 paper/*.aux
 paper/*.log
 paper/*.out
+
+__pycache__/
+*.pyc
+# copyrighted full texts and cafeteria photos stay local
+literature/papers/
+docs/figures/*.jpg

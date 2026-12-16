@@ -1,0 +1,2141 @@
+{
+ "dataset_hash": "61ac038c",
+ "seed": 420,
+ "taken_by_machine_count": {
+  "3": 29,
+  "2": 150,
+  "1": 221
+ },
+ "dishes": [
+  {
+   "slug": "almarai_butter_packet",
+   "name": "Almarai butter packet"
+  },
+  {
+   "slug": "asidah_saudi_porridge",
+   "name": "asidah / Saudi porridge"
+  },
+  {
+   "slug": "banana",
+   "name": "banana"
+  },
+  {
+   "slug": "cake",
+   "name": "cake"
+  },
+  {
+   "slug": "cauliflower",
+   "name": "cauliflower"
+  },
+  {
+   "slug": "chicken_meat_koftas",
+   "name": "chicken/meat koftas"
+  },
+  {
+   "slug": "chicken_pieces",
+   "name": "chicken pieces"
+  },
+  {
+   "slug": "coleslaw_salad",
+   "name": "coleslaw salad"
+  },
+  {
+   "slug": "cooked_corn_kernels",
+   "name": "cooked corn kernels"
+  },
+  {
+   "slug": "green_beans",
+   "name": "green beans"
+  },
+  {
+   "slug": "grilled_fish",
+   "name": "grilled fish"
+  },
+  {
+   "slug": "hummus_cling_wrapped",
+   "name": "hummus (cling-wrapped)"
+  },
+  {
+   "slug": "lemon",
+   "name": "lemon"
+  },
+  {
+   "slug": "lentil",
+   "name": "lentil"
+  },
+  {
+   "slug": "macaroni_and_cheese",
+   "name": "macaroni and cheese"
+  },
+  {
+   "slug": "masakaah",
+   "name": "masakaah"
+  },
+  {
+   "slug": "meat_pieces",
+   "name": "meat pieces"
+  },
+  {
+   "slug": "mixed_salad",
+   "name": "mixed salad"
+  },
+  {
+   "slug": "nada_full_cream_yogurt_cup_foil_lid",
+   "name": "Nada full cream yogurt cup (foil lid)"
+  },
+  {
+   "slug": "orange_juice",
+   "name": "orange juice"
+  },
+  {
+   "slug": "pastitsio_baked_pasta_with_meat_sauce",
+   "name": "pastitsio / baked pasta with meat sauce"
+  },
+  {
+   "slug": "penne_with_tomato_meat_sauce",
+   "name": "penne with tomato meat sauce"
+  },
+  {
+   "slug": "rice",
+   "name": "rice"
+  },
+  {
+   "slug": "roast_chicken",
+   "name": "roast chicken"
+  },
+  {
+   "slug": "soda_can_top_view",
+   "name": "soda can (top view)"
+  },
+  {
+   "slug": "soup",
+   "name": "soup"
+  },
+  {
+   "slug": "spaghetti_with_light_tomato_sauce",
+   "name": "spaghetti with light tomato sauce"
+  },
+  {
+   "slug": "steamed_broccoli",
+   "name": "steamed broccoli"
+  },
+  {
+   "slug": "tabbouleh_salad",
+   "name": "tabbouleh salad"
+  },
+  {
+   "slug": "vegetable_stew_in_tomato_sauce",
+   "name": "vegetable stew in tomato sauce"
+  },
+  {
+   "slug": "water_bottle",
+   "name": "water bottle"
+  },
+  {
+   "slug": "watermelon_slices",
+   "name": "watermelon slices"
+  }
+ ],
+ "photos": [
+  {
+   "image_id": "frame_frame_005349_00",
+   "weight": 1.2533333333333334,
+   "block": 8
+  },
+  {
+   "image_id": "frame_frame_042624_00",
+   "weight": 2.3755656108597285,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_015832_00",
+   "weight": 2.3755656108597285,
+   "block": 36
+  },
+  {
+   "image_id": "frame_frame_064824_00",
+   "weight": 1.2533333333333334,
+   "block": 142
+  },
+  {
+   "image_id": "frame_frame_064791_00",
+   "weight": 1.2533333333333334,
+   "block": 142
+  },
+  {
+   "image_id": "frame_frame_055033_00",
+   "weight": 2.3755656108597285,
+   "block": 125
+  },
+  {
+   "image_id": "frame_frame_042292_00",
+   "weight": 2.3755656108597285,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_091926_00",
+   "weight": 2.3755656108597285,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_092399_00",
+   "weight": 1.2533333333333334,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_114964_00",
+   "weight": 1.2533333333333334,
+   "block": 250
+  },
+  {
+   "image_id": "frame_frame_119261_00",
+   "weight": 2.3755656108597285,
+   "block": 263
+  },
+  {
+   "image_id": "frame_frame_072290_00",
+   "weight": 2.3755656108597285,
+   "block": 154
+  },
+  {
+   "image_id": "frame_frame_029354_00",
+   "weight": 1.2533333333333334,
+   "block": 64
+  },
+  {
+   "image_id": "frame_frame_016689_00",
+   "weight": 1.2533333333333334,
+   "block": 38
+  },
+  {
+   "image_id": "frame_frame_111578_00",
+   "weight": 1.2533333333333334,
+   "block": 237
+  },
+  {
+   "image_id": "frame_frame_072440_00",
+   "weight": 2.3755656108597285,
+   "block": 154
+  },
+  {
+   "image_id": "frame_frame_125614_00",
+   "weight": 2.3755656108597285,
+   "block": 287
+  },
+  {
+   "image_id": "frame_frame_070515_00",
+   "weight": 1.0,
+   "block": 151
+  },
+  {
+   "image_id": "frame_frame_124088_00",
+   "weight": 2.3755656108597285,
+   "block": 281
+  },
+  {
+   "image_id": "frame_frame_038976_00",
+   "weight": 2.3755656108597285,
+   "block": 88
+  },
+  {
+   "image_id": "frame_frame_132108_00",
+   "weight": 2.3755656108597285,
+   "block": 307
+  },
+  {
+   "image_id": "frame_frame_038338_00",
+   "weight": 2.3755656108597285,
+   "block": 87
+  },
+  {
+   "image_id": "frame_frame_038262_00",
+   "weight": 2.3755656108597285,
+   "block": 87
+  },
+  {
+   "image_id": "frame_frame_072455_00",
+   "weight": 2.3755656108597285,
+   "block": 154
+  },
+  {
+   "image_id": "frame_frame_132354_00",
+   "weight": 2.3755656108597285,
+   "block": 307
+  },
+  {
+   "image_id": "frame_frame_057865_00",
+   "weight": 1.0,
+   "block": 132
+  },
+  {
+   "image_id": "frame_frame_038383_00",
+   "weight": 1.2533333333333334,
+   "block": 87
+  },
+  {
+   "image_id": "frame_frame_054860_00",
+   "weight": 1.2533333333333334,
+   "block": 125
+  },
+  {
+   "image_id": "frame_frame_134870_00",
+   "weight": 2.3755656108597285,
+   "block": 314
+  },
+  {
+   "image_id": "frame_frame_037495_00",
+   "weight": 1.2533333333333334,
+   "block": 85
+  },
+  {
+   "image_id": "frame_frame_042634_00",
+   "weight": 1.2533333333333334,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_108482_00",
+   "weight": 2.3755656108597285,
+   "block": 229
+  },
+  {
+   "image_id": "frame_frame_111283_00",
+   "weight": 1.2533333333333334,
+   "block": 237
+  },
+  {
+   "image_id": "frame_frame_107316_00",
+   "weight": 1.0,
+   "block": 225
+  },
+  {
+   "image_id": "frame_frame_125619_00",
+   "weight": 2.3755656108597285,
+   "block": 287
+  },
+  {
+   "image_id": "frame_frame_099530_00",
+   "weight": 2.3755656108597285,
+   "block": 198
+  },
+  {
+   "image_id": "frame_frame_091146_00",
+   "weight": 1.0,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_003239_00",
+   "weight": 1.2533333333333334,
+   "block": 3
+  },
+  {
+   "image_id": "frame_frame_042566_00",
+   "weight": 1.2533333333333334,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_065332_00",
+   "weight": 1.2533333333333334,
+   "block": 143
+  },
+  {
+   "image_id": "frame_frame_105507_00",
+   "weight": 2.3755656108597285,
+   "block": 221
+  },
+  {
+   "image_id": "frame_frame_111501_00",
+   "weight": 1.2533333333333334,
+   "block": 237
+  },
+  {
+   "image_id": "frame_frame_018678_00",
+   "weight": 2.3755656108597285,
+   "block": 44
+  },
+  {
+   "image_id": "frame_frame_038310_00",
+   "weight": 2.3755656108597285,
+   "block": 87
+  },
+  {
+   "image_id": "frame_frame_089861_00",
+   "weight": 2.3755656108597285,
+   "block": 175
+  },
+  {
+   "image_id": "frame_frame_124086_00",
+   "weight": 2.3755656108597285,
+   "block": 281
+  },
+  {
+   "image_id": "frame_frame_018841_00",
+   "weight": 1.2533333333333334,
+   "block": 44
+  },
+  {
+   "image_id": "frame_frame_042530_00",
+   "weight": 2.3755656108597285,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_065410_00",
+   "weight": 1.2533333333333334,
+   "block": 143
+  },
+  {
+   "image_id": "frame_frame_017243_00",
+   "weight": 2.3755656108597285,
+   "block": 40
+  },
+  {
+   "image_id": "frame_frame_038674_00",
+   "weight": 2.3755656108597285,
+   "block": 88
+  },
+  {
+   "image_id": "frame_frame_015009_00",
+   "weight": 1.2533333333333334,
+   "block": 34
+  },
+  {
+   "image_id": "frame_frame_135166_00",
+   "weight": 1.2533333333333334,
+   "block": 314
+  },
+  {
+   "image_id": "frame_frame_038700_00",
+   "weight": 2.3755656108597285,
+   "block": 88
+  },
+  {
+   "image_id": "frame_frame_038685_00",
+   "weight": 2.3755656108597285,
+   "block": 88
+  },
+  {
+   "image_id": "frame_frame_032181_00",
+   "weight": 1.2533333333333334,
+   "block": 74
+  },
+  {
+   "image_id": "frame_frame_016563_00",
+   "weight": 1.2533333333333334,
+   "block": 38
+  },
+  {
+   "image_id": "frame_frame_132293_00",
+   "weight": 1.2533333333333334,
+   "block": 307
+  },
+  {
+   "image_id": "frame_frame_132166_00",
+   "weight": 2.3755656108597285,
+   "block": 307
+  },
+  {
+   "image_id": "frame_frame_005360_00",
+   "weight": 1.2533333333333334,
+   "block": 8
+  },
+  {
+   "image_id": "frame_frame_038100_00",
+   "weight": 2.3755656108597285,
+   "block": 87
+  },
+  {
+   "image_id": "frame_frame_105503_00",
+   "weight": 2.3755656108597285,
+   "block": 221
+  },
+  {
+   "image_id": "frame_frame_042663_00",
+   "weight": 2.3755656108597285,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_089607_00",
+   "weight": 1.0,
+   "block": 175
+  },
+  {
+   "image_id": "frame_frame_134968_00",
+   "weight": 2.3755656108597285,
+   "block": 314
+  },
+  {
+   "image_id": "frame_frame_125824_00",
+   "weight": 2.3755656108597285,
+   "block": 287
+  },
+  {
+   "image_id": "frame_frame_134865_00",
+   "weight": 2.3755656108597285,
+   "block": 314
+  },
+  {
+   "image_id": "frame_frame_042740_00",
+   "weight": 2.3755656108597285,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_105929_00",
+   "weight": 2.3755656108597285,
+   "block": 222
+  },
+  {
+   "image_id": "frame_frame_125722_00",
+   "weight": 2.3755656108597285,
+   "block": 287
+  },
+  {
+   "image_id": "frame_frame_072298_00",
+   "weight": 2.3755656108597285,
+   "block": 154
+  },
+  {
+   "image_id": "frame_frame_118799_00",
+   "weight": 2.3755656108597285,
+   "block": 261
+  },
+  {
+   "image_id": "frame_frame_015114_00",
+   "weight": 1.2533333333333334,
+   "block": 34
+  },
+  {
+   "image_id": "frame_frame_112441_00",
+   "weight": 2.3755656108597285,
+   "block": 239
+  },
+  {
+   "image_id": "frame_frame_057005_00",
+   "weight": 2.3755656108597285,
+   "block": 130
+  },
+  {
+   "image_id": "frame_frame_108584_00",
+   "weight": 1.2533333333333334,
+   "block": 229
+  },
+  {
+   "image_id": "frame_frame_042619_00",
+   "weight": 1.2533333333333334,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_065426_00",
+   "weight": 1.2533333333333334,
+   "block": 143
+  },
+  {
+   "image_id": "frame_frame_112473_00",
+   "weight": 2.3755656108597285,
+   "block": 239
+  },
+  {
+   "image_id": "frame_frame_064351_00",
+   "weight": 2.3755656108597285,
+   "block": 140
+  },
+  {
+   "image_id": "frame_frame_112872_00",
+   "weight": 1.2533333333333334,
+   "block": 241
+  },
+  {
+   "image_id": "frame_frame_038105_00",
+   "weight": 1.2533333333333334,
+   "block": 87
+  },
+  {
+   "image_id": "frame_frame_112487_00",
+   "weight": 2.3755656108597285,
+   "block": 239
+  },
+  {
+   "image_id": "frame_frame_091564_00",
+   "weight": 1.2533333333333334,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_042518_00",
+   "weight": 2.3755656108597285,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_018555_00",
+   "weight": 2.3755656108597285,
+   "block": 44
+  },
+  {
+   "image_id": "frame_frame_107319_00",
+   "weight": 1.0,
+   "block": 225
+  },
+  {
+   "image_id": "frame_frame_126844_00",
+   "weight": 2.3755656108597285,
+   "block": 289
+  },
+  {
+   "image_id": "frame_frame_018719_00",
+   "weight": 2.3755656108597285,
+   "block": 44
+  },
+  {
+   "image_id": "frame_frame_091729_00",
+   "weight": 2.3755656108597285,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_105669_00",
+   "weight": 1.2533333333333334,
+   "block": 221
+  },
+  {
+   "image_id": "frame_frame_111427_00",
+   "weight": 1.0,
+   "block": 237
+  },
+  {
+   "image_id": "frame_frame_117606_00",
+   "weight": 2.3755656108597285,
+   "block": 257
+  },
+  {
+   "image_id": "frame_frame_038391_00",
+   "weight": 1.2533333333333334,
+   "block": 87
+  },
+  {
+   "image_id": "frame_frame_015730_00",
+   "weight": 1.2533333333333334,
+   "block": 36
+  },
+  {
+   "image_id": "frame_frame_091477_00",
+   "weight": 1.2533333333333334,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_092071_00",
+   "weight": 1.2533333333333334,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_091723_00",
+   "weight": 1.2533333333333334,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_057700_00",
+   "weight": 1.2533333333333334,
+   "block": 132
+  },
+  {
+   "image_id": "frame_frame_057711_00",
+   "weight": 1.0,
+   "block": 132
+  },
+  {
+   "image_id": "frame_frame_114973_00",
+   "weight": 2.3755656108597285,
+   "block": 250
+  },
+  {
+   "image_id": "frame_frame_112381_00",
+   "weight": 2.3755656108597285,
+   "block": 239
+  },
+  {
+   "image_id": "frame_frame_121311_00",
+   "weight": 2.3755656108597285,
+   "block": 272
+  },
+  {
+   "image_id": "frame_frame_104080_00",
+   "weight": 1.2533333333333334,
+   "block": 216
+  },
+  {
+   "image_id": "frame_frame_089781_00",
+   "weight": 2.3755656108597285,
+   "block": 175
+  },
+  {
+   "image_id": "frame_frame_015110_00",
+   "weight": 1.2533333333333334,
+   "block": 34
+  },
+  {
+   "image_id": "frame_frame_018527_00",
+   "weight": 2.3755656108597285,
+   "block": 44
+  },
+  {
+   "image_id": "frame_frame_055972_00",
+   "weight": 2.3755656108597285,
+   "block": 127
+  },
+  {
+   "image_id": "frame_frame_029058_00",
+   "weight": 2.3755656108597285,
+   "block": 63
+  },
+  {
+   "image_id": "frame_frame_091780_00",
+   "weight": 2.3755656108597285,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_114762_00",
+   "weight": 2.3755656108597285,
+   "block": 249
+  },
+  {
+   "image_id": "frame_frame_043708_00",
+   "weight": 2.3755656108597285,
+   "block": 99
+  },
+  {
+   "image_id": "frame_frame_072441_00",
+   "weight": 2.3755656108597285,
+   "block": 154
+  },
+  {
+   "image_id": "frame_frame_112376_00",
+   "weight": 2.3755656108597285,
+   "block": 239
+  },
+  {
+   "image_id": "frame_frame_125736_00",
+   "weight": 2.3755656108597285,
+   "block": 287
+  },
+  {
+   "image_id": "frame_frame_042501_00",
+   "weight": 1.2533333333333334,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_042209_00",
+   "weight": 1.2533333333333334,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_057718_00",
+   "weight": 1.0,
+   "block": 132
+  },
+  {
+   "image_id": "frame_frame_042575_00",
+   "weight": 1.2533333333333334,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_065248_00",
+   "weight": 2.3755656108597285,
+   "block": 143
+  },
+  {
+   "image_id": "frame_frame_016374_00",
+   "weight": 2.3755656108597285,
+   "block": 38
+  },
+  {
+   "image_id": "frame_frame_091599_00",
+   "weight": 1.2533333333333334,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_087254_00",
+   "weight": 2.3755656108597285,
+   "block": 169
+  },
+  {
+   "image_id": "frame_frame_070473_00",
+   "weight": 1.2533333333333334,
+   "block": 151
+  },
+  {
+   "image_id": "frame_frame_018600_00",
+   "weight": 1.2533333333333334,
+   "block": 44
+  },
+  {
+   "image_id": "frame_frame_037347_00",
+   "weight": 2.3755656108597285,
+   "block": 85
+  },
+  {
+   "image_id": "frame_frame_126596_00",
+   "weight": 2.3755656108597285,
+   "block": 289
+  },
+  {
+   "image_id": "frame_frame_135420_00",
+   "weight": 2.3755656108597285,
+   "block": 314
+  },
+  {
+   "image_id": "frame_frame_015028_00",
+   "weight": 1.2533333333333334,
+   "block": 34
+  },
+  {
+   "image_id": "frame_frame_038602_00",
+   "weight": 2.3755656108597285,
+   "block": 88
+  },
+  {
+   "image_id": "frame_frame_092249_00",
+   "weight": 1.2533333333333334,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_116085_00",
+   "weight": 1.2533333333333334,
+   "block": 253
+  },
+  {
+   "image_id": "frame_frame_042656_00",
+   "weight": 1.2533333333333334,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_037546_00",
+   "weight": 2.3755656108597285,
+   "block": 85
+  },
+  {
+   "image_id": "frame_frame_091694_00",
+   "weight": 2.3755656108597285,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_132295_00",
+   "weight": 1.2533333333333334,
+   "block": 307
+  },
+  {
+   "image_id": "frame_frame_040099_00",
+   "weight": 2.3755656108597285,
+   "block": 91
+  },
+  {
+   "image_id": "frame_frame_065328_00",
+   "weight": 1.2533333333333334,
+   "block": 143
+  },
+  {
+   "image_id": "frame_frame_135044_00",
+   "weight": 1.2533333333333334,
+   "block": 314
+  },
+  {
+   "image_id": "frame_frame_028985_00",
+   "weight": 1.2533333333333334,
+   "block": 63
+  },
+  {
+   "image_id": "frame_frame_005872_00",
+   "weight": 1.0,
+   "block": 10
+  },
+  {
+   "image_id": "frame_frame_025035_00",
+   "weight": 2.3755656108597285,
+   "block": 53
+  },
+  {
+   "image_id": "frame_frame_110659_00",
+   "weight": 2.3755656108597285,
+   "block": 236
+  },
+  {
+   "image_id": "frame_frame_042558_00",
+   "weight": 1.2533333333333334,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_091721_00",
+   "weight": 1.2533333333333334,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_097110_00",
+   "weight": 2.3755656108597285,
+   "block": 191
+  },
+  {
+   "image_id": "frame_frame_092460_00",
+   "weight": 1.2533333333333334,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_135043_00",
+   "weight": 1.2533333333333334,
+   "block": 314
+  },
+  {
+   "image_id": "frame_frame_057840_00",
+   "weight": 1.2533333333333334,
+   "block": 132
+  },
+  {
+   "image_id": "frame_frame_134980_00",
+   "weight": 1.2533333333333334,
+   "block": 314
+  },
+  {
+   "image_id": "frame_frame_057692_00",
+   "weight": 1.0,
+   "block": 132
+  },
+  {
+   "image_id": "frame_frame_135109_00",
+   "weight": 2.3755656108597285,
+   "block": 314
+  },
+  {
+   "image_id": "frame_frame_120639_00",
+   "weight": 1.2533333333333334,
+   "block": 269
+  },
+  {
+   "image_id": "frame_frame_091769_00",
+   "weight": 1.2533333333333334,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_031272_00",
+   "weight": 1.2533333333333334,
+   "block": 71
+  },
+  {
+   "image_id": "frame_frame_042285_00",
+   "weight": 2.3755656108597285,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_134753_00",
+   "weight": 2.3755656108597285,
+   "block": 314
+  },
+  {
+   "image_id": "frame_frame_070476_00",
+   "weight": 1.2533333333333334,
+   "block": 151
+  },
+  {
+   "image_id": "frame_frame_092302_00",
+   "weight": 2.3755656108597285,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_057863_00",
+   "weight": 1.0,
+   "block": 132
+  },
+  {
+   "image_id": "frame_frame_105518_00",
+   "weight": 2.3755656108597285,
+   "block": 221
+  },
+  {
+   "image_id": "frame_frame_015754_00",
+   "weight": 2.3755656108597285,
+   "block": 36
+  },
+  {
+   "image_id": "frame_frame_003519_00",
+   "weight": 2.3755656108597285,
+   "block": 3
+  },
+  {
+   "image_id": "frame_frame_070670_00",
+   "weight": 2.3755656108597285,
+   "block": 151
+  },
+  {
+   "image_id": "frame_frame_054852_00",
+   "weight": 1.2533333333333334,
+   "block": 125
+  },
+  {
+   "image_id": "frame_frame_042660_00",
+   "weight": 1.2533333333333334,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_119995_00",
+   "weight": 1.2533333333333334,
+   "block": 267
+  },
+  {
+   "image_id": "frame_frame_112011_00",
+   "weight": 2.3755656108597285,
+   "block": 238
+  },
+  {
+   "image_id": "frame_frame_005951_00",
+   "weight": 2.3755656108597285,
+   "block": 10
+  },
+  {
+   "image_id": "frame_frame_017163_00",
+   "weight": 2.3755656108597285,
+   "block": 40
+  },
+  {
+   "image_id": "frame_frame_032195_00",
+   "weight": 2.3755656108597285,
+   "block": 74
+  },
+  {
+   "image_id": "frame_frame_018395_00",
+   "weight": 2.3755656108597285,
+   "block": 44
+  },
+  {
+   "image_id": "frame_frame_016551_00",
+   "weight": 1.2533333333333334,
+   "block": 38
+  },
+  {
+   "image_id": "frame_frame_126883_00",
+   "weight": 1.2533333333333334,
+   "block": 289
+  },
+  {
+   "image_id": "frame_frame_038816_00",
+   "weight": 2.3755656108597285,
+   "block": 88
+  },
+  {
+   "image_id": "frame_frame_125692_00",
+   "weight": 1.2533333333333334,
+   "block": 287
+  },
+  {
+   "image_id": "frame_frame_055619_00",
+   "weight": 1.2533333333333334,
+   "block": 127
+  },
+  {
+   "image_id": "frame_frame_091553_00",
+   "weight": 2.3755656108597285,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_005894_00",
+   "weight": 2.3755656108597285,
+   "block": 10
+  },
+  {
+   "image_id": "frame_frame_014983_00",
+   "weight": 1.2533333333333334,
+   "block": 34
+  },
+  {
+   "image_id": "frame_frame_113265_00",
+   "weight": 2.3755656108597285,
+   "block": 243
+  },
+  {
+   "image_id": "frame_frame_040058_00",
+   "weight": 1.2533333333333334,
+   "block": 91
+  },
+  {
+   "image_id": "frame_frame_091516_00",
+   "weight": 2.3755656108597285,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_089863_00",
+   "weight": 2.3755656108597285,
+   "block": 175
+  },
+  {
+   "image_id": "frame_frame_038054_00",
+   "weight": 1.0,
+   "block": 87
+  },
+  {
+   "image_id": "frame_frame_038082_00",
+   "weight": 1.2533333333333334,
+   "block": 87
+  },
+  {
+   "image_id": "frame_frame_089631_00",
+   "weight": 2.3755656108597285,
+   "block": 175
+  },
+  {
+   "image_id": "frame_frame_089897_00",
+   "weight": 2.3755656108597285,
+   "block": 175
+  },
+  {
+   "image_id": "frame_frame_107312_00",
+   "weight": 1.0,
+   "block": 225
+  },
+  {
+   "image_id": "frame_frame_042100_00",
+   "weight": 1.0,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_038332_00",
+   "weight": 2.3755656108597285,
+   "block": 87
+  },
+  {
+   "image_id": "frame_frame_015789_00",
+   "weight": 2.3755656108597285,
+   "block": 36
+  },
+  {
+   "image_id": "frame_frame_082014_00",
+   "weight": 1.2533333333333334,
+   "block": 168
+  },
+  {
+   "image_id": "frame_frame_072517_00",
+   "weight": 1.2533333333333334,
+   "block": 154
+  },
+  {
+   "image_id": "frame_frame_017296_00",
+   "weight": 2.3755656108597285,
+   "block": 40
+  },
+  {
+   "image_id": "frame_frame_043869_00",
+   "weight": 2.3755656108597285,
+   "block": 99
+  },
+  {
+   "image_id": "frame_frame_018845_00",
+   "weight": 1.0,
+   "block": 44
+  },
+  {
+   "image_id": "frame_frame_055029_00",
+   "weight": 2.3755656108597285,
+   "block": 125
+  },
+  {
+   "image_id": "frame_frame_114264_00",
+   "weight": 2.3755656108597285,
+   "block": 247
+  },
+  {
+   "image_id": "frame_frame_016544_00",
+   "weight": 1.2533333333333334,
+   "block": 38
+  },
+  {
+   "image_id": "frame_frame_037436_00",
+   "weight": 2.3755656108597285,
+   "block": 85
+  },
+  {
+   "image_id": "frame_frame_111732_00",
+   "weight": 1.0,
+   "block": 237
+  },
+  {
+   "image_id": "frame_frame_134942_00",
+   "weight": 2.3755656108597285,
+   "block": 314
+  },
+  {
+   "image_id": "frame_frame_042551_00",
+   "weight": 2.3755656108597285,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_016803_00",
+   "weight": 2.3755656108597285,
+   "block": 38
+  },
+  {
+   "image_id": "frame_frame_017284_00",
+   "weight": 2.3755656108597285,
+   "block": 40
+  },
+  {
+   "image_id": "frame_frame_091716_00",
+   "weight": 1.2533333333333334,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_038885_00",
+   "weight": 2.3755656108597285,
+   "block": 88
+  },
+  {
+   "image_id": "frame_frame_104086_00",
+   "weight": 1.2533333333333334,
+   "block": 216
+  },
+  {
+   "image_id": "frame_frame_091150_00",
+   "weight": 1.2533333333333334,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_038980_00",
+   "weight": 2.3755656108597285,
+   "block": 88
+  },
+  {
+   "image_id": "frame_frame_005352_00",
+   "weight": 1.2533333333333334,
+   "block": 8
+  },
+  {
+   "image_id": "frame_frame_064784_00",
+   "weight": 2.3755656108597285,
+   "block": 142
+  },
+  {
+   "image_id": "frame_frame_090005_00",
+   "weight": 2.3755656108597285,
+   "block": 175
+  },
+  {
+   "image_id": "frame_frame_064371_00",
+   "weight": 2.3755656108597285,
+   "block": 140
+  },
+  {
+   "image_id": "frame_frame_016661_00",
+   "weight": 2.3755656108597285,
+   "block": 38
+  },
+  {
+   "image_id": "frame_frame_127361_00",
+   "weight": 2.3755656108597285,
+   "block": 291
+  },
+  {
+   "image_id": "frame_frame_072491_00",
+   "weight": 1.2533333333333334,
+   "block": 154
+  },
+  {
+   "image_id": "frame_frame_121308_00",
+   "weight": 2.3755656108597285,
+   "block": 272
+  },
+  {
+   "image_id": "frame_frame_057921_00",
+   "weight": 1.2533333333333334,
+   "block": 132
+  },
+  {
+   "image_id": "frame_frame_112177_00",
+   "weight": 2.3755656108597285,
+   "block": 239
+  },
+  {
+   "image_id": "frame_frame_089829_00",
+   "weight": 1.2533333333333334,
+   "block": 175
+  },
+  {
+   "image_id": "frame_frame_125931_00",
+   "weight": 2.3755656108597285,
+   "block": 287
+  },
+  {
+   "image_id": "frame_frame_038982_00",
+   "weight": 2.3755656108597285,
+   "block": 88
+  },
+  {
+   "image_id": "frame_frame_105805_00",
+   "weight": 2.3755656108597285,
+   "block": 221
+  },
+  {
+   "image_id": "frame_frame_097902_00",
+   "weight": 2.3755656108597285,
+   "block": 194
+  },
+  {
+   "image_id": "frame_frame_038411_00",
+   "weight": 1.2533333333333334,
+   "block": 87
+  },
+  {
+   "image_id": "frame_frame_131688_00",
+   "weight": 2.3755656108597285,
+   "block": 305
+  },
+  {
+   "image_id": "frame_frame_037268_00",
+   "weight": 2.3755656108597285,
+   "block": 85
+  },
+  {
+   "image_id": "frame_frame_042668_00",
+   "weight": 2.3755656108597285,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_092184_00",
+   "weight": 2.3755656108597285,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_042549_00",
+   "weight": 1.2533333333333334,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_072410_00",
+   "weight": 2.3755656108597285,
+   "block": 154
+  },
+  {
+   "image_id": "frame_frame_125684_00",
+   "weight": 2.3755656108597285,
+   "block": 287
+  },
+  {
+   "image_id": "frame_frame_091704_00",
+   "weight": 2.3755656108597285,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_037152_00",
+   "weight": 1.2533333333333334,
+   "block": 85
+  },
+  {
+   "image_id": "frame_frame_014963_00",
+   "weight": 2.3755656108597285,
+   "block": 34
+  },
+  {
+   "image_id": "frame_frame_072453_00",
+   "weight": 2.3755656108597285,
+   "block": 154
+  },
+  {
+   "image_id": "frame_frame_111715_00",
+   "weight": 1.0,
+   "block": 237
+  },
+  {
+   "image_id": "frame_frame_091305_00",
+   "weight": 1.2533333333333334,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_097107_00",
+   "weight": 2.3755656108597285,
+   "block": 191
+  },
+  {
+   "image_id": "frame_frame_091707_00",
+   "weight": 2.3755656108597285,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_055456_00",
+   "weight": 2.3755656108597285,
+   "block": 126
+  },
+  {
+   "image_id": "frame_frame_091948_00",
+   "weight": 2.3755656108597285,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_003215_00",
+   "weight": 2.3755656108597285,
+   "block": 3
+  },
+  {
+   "image_id": "frame_frame_003278_00",
+   "weight": 2.3755656108597285,
+   "block": 3
+  },
+  {
+   "image_id": "frame_frame_065000_00",
+   "weight": 2.3755656108597285,
+   "block": 142
+  },
+  {
+   "image_id": "frame_frame_018837_00",
+   "weight": 1.0,
+   "block": 44
+  },
+  {
+   "image_id": "frame_frame_111291_00",
+   "weight": 1.2533333333333334,
+   "block": 237
+  },
+  {
+   "image_id": "frame_frame_042147_00",
+   "weight": 1.2533333333333334,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_135270_00",
+   "weight": 1.2533333333333334,
+   "block": 314
+  },
+  {
+   "image_id": "frame_frame_111579_00",
+   "weight": 1.0,
+   "block": 237
+  },
+  {
+   "image_id": "frame_frame_042444_00",
+   "weight": 2.3755656108597285,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_018080_00",
+   "weight": 2.3755656108597285,
+   "block": 43
+  },
+  {
+   "image_id": "frame_frame_038534_00",
+   "weight": 2.3755656108597285,
+   "block": 88
+  },
+  {
+   "image_id": "frame_frame_018677_00",
+   "weight": 2.3755656108597285,
+   "block": 44
+  },
+  {
+   "image_id": "frame_frame_042348_00",
+   "weight": 2.3755656108597285,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_064305_00",
+   "weight": 1.2533333333333334,
+   "block": 140
+  },
+  {
+   "image_id": "frame_frame_042179_00",
+   "weight": 1.2533333333333334,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_134642_00",
+   "weight": 1.2533333333333334,
+   "block": 314
+  },
+  {
+   "image_id": "frame_frame_091732_00",
+   "weight": 2.3755656108597285,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_091379_00",
+   "weight": 1.2533333333333334,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_037361_00",
+   "weight": 1.2533333333333334,
+   "block": 85
+  },
+  {
+   "image_id": "frame_frame_072501_00",
+   "weight": 1.2533333333333334,
+   "block": 154
+  },
+  {
+   "image_id": "frame_frame_037256_00",
+   "weight": 1.2533333333333334,
+   "block": 85
+  },
+  {
+   "image_id": "frame_frame_099514_00",
+   "weight": 2.3755656108597285,
+   "block": 198
+  },
+  {
+   "image_id": "frame_frame_016813_00",
+   "weight": 2.3755656108597285,
+   "block": 38
+  },
+  {
+   "image_id": "frame_frame_018078_00",
+   "weight": 2.3755656108597285,
+   "block": 43
+  },
+  {
+   "image_id": "frame_frame_125761_00",
+   "weight": 1.2533333333333334,
+   "block": 287
+  },
+  {
+   "image_id": "frame_frame_065242_00",
+   "weight": 1.2533333333333334,
+   "block": 143
+  },
+  {
+   "image_id": "frame_frame_042287_00",
+   "weight": 1.2533333333333334,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_111285_00",
+   "weight": 1.2533333333333334,
+   "block": 237
+  },
+  {
+   "image_id": "frame_frame_072432_00",
+   "weight": 1.2533333333333334,
+   "block": 154
+  },
+  {
+   "image_id": "frame_frame_131629_00",
+   "weight": 2.3755656108597285,
+   "block": 305
+  },
+  {
+   "image_id": "frame_frame_097118_00",
+   "weight": 2.3755656108597285,
+   "block": 191
+  },
+  {
+   "image_id": "frame_frame_111340_00",
+   "weight": 1.2533333333333334,
+   "block": 237
+  },
+  {
+   "image_id": "frame_frame_111515_00",
+   "weight": 2.3755656108597285,
+   "block": 237
+  },
+  {
+   "image_id": "frame_frame_037141_00",
+   "weight": 1.2533333333333334,
+   "block": 85
+  },
+  {
+   "image_id": "frame_frame_018855_00",
+   "weight": 1.2533333333333334,
+   "block": 44
+  },
+  {
+   "image_id": "frame_frame_064882_00",
+   "weight": 2.3755656108597285,
+   "block": 142
+  },
+  {
+   "image_id": "frame_frame_132306_00",
+   "weight": 1.2533333333333334,
+   "block": 307
+  },
+  {
+   "image_id": "frame_frame_097178_00",
+   "weight": 2.3755656108597285,
+   "block": 191
+  },
+  {
+   "image_id": "frame_frame_015153_00",
+   "weight": 2.3755656108597285,
+   "block": 34
+  },
+  {
+   "image_id": "frame_frame_092520_00",
+   "weight": 1.0,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_091986_00",
+   "weight": 2.3755656108597285,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_091907_00",
+   "weight": 1.0,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_070526_00",
+   "weight": 1.2533333333333334,
+   "block": 151
+  },
+  {
+   "image_id": "frame_frame_005952_00",
+   "weight": 2.3755656108597285,
+   "block": 10
+  },
+  {
+   "image_id": "frame_frame_037297_00",
+   "weight": 1.2533333333333334,
+   "block": 85
+  },
+  {
+   "image_id": "frame_frame_038678_00",
+   "weight": 2.3755656108597285,
+   "block": 88
+  },
+  {
+   "image_id": "frame_frame_103176_00",
+   "weight": 2.3755656108597285,
+   "block": 212
+  },
+  {
+   "image_id": "frame_frame_014952_00",
+   "weight": 1.2533333333333334,
+   "block": 34
+  },
+  {
+   "image_id": "frame_frame_066412_00",
+   "weight": 1.0,
+   "block": 146
+  },
+  {
+   "image_id": "frame_frame_125740_00",
+   "weight": 1.2533333333333334,
+   "block": 287
+  },
+  {
+   "image_id": "frame_frame_016365_00",
+   "weight": 1.2533333333333334,
+   "block": 38
+  },
+  {
+   "image_id": "frame_frame_126954_00",
+   "weight": 2.3755656108597285,
+   "block": 289
+  },
+  {
+   "image_id": "frame_frame_038270_00",
+   "weight": 2.3755656108597285,
+   "block": 87
+  },
+  {
+   "image_id": "frame_frame_092558_00",
+   "weight": 2.3755656108597285,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_057071_00",
+   "weight": 2.3755656108597285,
+   "block": 130
+  },
+  {
+   "image_id": "frame_frame_016600_00",
+   "weight": 2.3755656108597285,
+   "block": 38
+  },
+  {
+   "image_id": "frame_frame_112268_00",
+   "weight": 2.3755656108597285,
+   "block": 239
+  },
+  {
+   "image_id": "frame_frame_135029_00",
+   "weight": 2.3755656108597285,
+   "block": 314
+  },
+  {
+   "image_id": "frame_frame_092445_00",
+   "weight": 2.3755656108597285,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_055886_00",
+   "weight": 2.3755656108597285,
+   "block": 127
+  },
+  {
+   "image_id": "frame_frame_091719_00",
+   "weight": 1.2533333333333334,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_055785_00",
+   "weight": 2.3755656108597285,
+   "block": 127
+  },
+  {
+   "image_id": "frame_frame_116165_00",
+   "weight": 2.3755656108597285,
+   "block": 253
+  },
+  {
+   "image_id": "frame_frame_054875_00",
+   "weight": 2.3755656108597285,
+   "block": 125
+  },
+  {
+   "image_id": "frame_frame_017322_00",
+   "weight": 2.3755656108597285,
+   "block": 40
+  },
+  {
+   "image_id": "frame_frame_016392_00",
+   "weight": 1.2533333333333334,
+   "block": 38
+  },
+  {
+   "image_id": "frame_frame_065455_00",
+   "weight": 2.3755656108597285,
+   "block": 143
+  },
+  {
+   "image_id": "frame_frame_107339_00",
+   "weight": 1.2533333333333334,
+   "block": 225
+  },
+  {
+   "image_id": "frame_frame_114156_00",
+   "weight": 1.2533333333333334,
+   "block": 247
+  },
+  {
+   "image_id": "frame_frame_070528_00",
+   "weight": 2.3755656108597285,
+   "block": 151
+  },
+  {
+   "image_id": "frame_frame_015102_00",
+   "weight": 1.0,
+   "block": 34
+  },
+  {
+   "image_id": "frame_frame_016721_00",
+   "weight": 1.2533333333333334,
+   "block": 38
+  },
+  {
+   "image_id": "frame_frame_015098_00",
+   "weight": 1.0,
+   "block": 34
+  },
+  {
+   "image_id": "frame_frame_125781_00",
+   "weight": 2.3755656108597285,
+   "block": 287
+  },
+  {
+   "image_id": "frame_frame_054880_00",
+   "weight": 2.3755656108597285,
+   "block": 125
+  },
+  {
+   "image_id": "frame_frame_010680_00",
+   "weight": 2.3755656108597285,
+   "block": 22
+  },
+  {
+   "image_id": "frame_frame_135089_00",
+   "weight": 1.2533333333333334,
+   "block": 314
+  },
+  {
+   "image_id": "frame_frame_042108_00",
+   "weight": 1.2533333333333334,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_134862_00",
+   "weight": 2.3755656108597285,
+   "block": 314
+  },
+  {
+   "image_id": "frame_frame_018559_00",
+   "weight": 1.2533333333333334,
+   "block": 44
+  },
+  {
+   "image_id": "frame_frame_091189_00",
+   "weight": 1.2533333333333334,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_121327_00",
+   "weight": 2.3755656108597285,
+   "block": 272
+  },
+  {
+   "image_id": "frame_frame_105779_00",
+   "weight": 2.3755656108597285,
+   "block": 221
+  },
+  {
+   "image_id": "frame_frame_042249_00",
+   "weight": 2.3755656108597285,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_042539_00",
+   "weight": 1.2533333333333334,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_054848_00",
+   "weight": 1.2533333333333334,
+   "block": 125
+  },
+  {
+   "image_id": "frame_frame_064917_00",
+   "weight": 2.3755656108597285,
+   "block": 142
+  },
+  {
+   "image_id": "frame_frame_015024_00",
+   "weight": 1.2533333333333334,
+   "block": 34
+  },
+  {
+   "image_id": "frame_frame_091990_00",
+   "weight": 2.3755656108597285,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_072287_00",
+   "weight": 2.3755656108597285,
+   "block": 154
+  },
+  {
+   "image_id": "frame_frame_064859_00",
+   "weight": 2.3755656108597285,
+   "block": 142
+  },
+  {
+   "image_id": "frame_frame_070525_00",
+   "weight": 1.2533333333333334,
+   "block": 151
+  },
+  {
+   "image_id": "frame_frame_015790_00",
+   "weight": 1.2533333333333334,
+   "block": 36
+  },
+  {
+   "image_id": "frame_frame_126594_00",
+   "weight": 1.2533333333333334,
+   "block": 289
+  },
+  {
+   "image_id": "frame_frame_035566_00",
+   "weight": 2.3755656108597285,
+   "block": 82
+  },
+  {
+   "image_id": "frame_frame_057801_00",
+   "weight": 2.3755656108597285,
+   "block": 132
+  },
+  {
+   "image_id": "frame_frame_072283_00",
+   "weight": 2.3755656108597285,
+   "block": 154
+  },
+  {
+   "image_id": "frame_frame_107366_00",
+   "weight": 2.3755656108597285,
+   "block": 225
+  },
+  {
+   "image_id": "frame_frame_112366_00",
+   "weight": 1.2533333333333334,
+   "block": 239
+  },
+  {
+   "image_id": "frame_frame_018017_00",
+   "weight": 2.3755656108597285,
+   "block": 43
+  },
+  {
+   "image_id": "frame_frame_126696_00",
+   "weight": 2.3755656108597285,
+   "block": 289
+  },
+  {
+   "image_id": "frame_frame_018480_00",
+   "weight": 2.3755656108597285,
+   "block": 44
+  },
+  {
+   "image_id": "frame_frame_091725_00",
+   "weight": 1.2533333333333334,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_114304_00",
+   "weight": 1.2533333333333334,
+   "block": 247
+  },
+  {
+   "image_id": "frame_frame_039887_00",
+   "weight": 1.2533333333333334,
+   "block": 91
+  },
+  {
+   "image_id": "frame_frame_064862_00",
+   "weight": 2.3755656108597285,
+   "block": 142
+  },
+  {
+   "image_id": "frame_frame_038633_00",
+   "weight": 2.3755656108597285,
+   "block": 88
+  },
+  {
+   "image_id": "frame_frame_091872_00",
+   "weight": 2.3755656108597285,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_107324_00",
+   "weight": 1.0,
+   "block": 225
+  },
+  {
+   "image_id": "frame_frame_005934_00",
+   "weight": 1.2533333333333334,
+   "block": 10
+  },
+  {
+   "image_id": "frame_frame_040030_00",
+   "weight": 1.2533333333333334,
+   "block": 91
+  },
+  {
+   "image_id": "frame_frame_042110_00",
+   "weight": 2.3755656108597285,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_091914_00",
+   "weight": 1.2533333333333334,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_111365_00",
+   "weight": 2.3755656108597285,
+   "block": 237
+  },
+  {
+   "image_id": "frame_frame_055663_00",
+   "weight": 1.0,
+   "block": 127
+  },
+  {
+   "image_id": "frame_frame_104084_00",
+   "weight": 1.2533333333333334,
+   "block": 216
+  },
+  {
+   "image_id": "frame_frame_108607_00",
+   "weight": 2.3755656108597285,
+   "block": 229
+  },
+  {
+   "image_id": "frame_frame_064395_00",
+   "weight": 1.2533333333333334,
+   "block": 140
+  },
+  {
+   "image_id": "frame_frame_042476_00",
+   "weight": 2.3755656108597285,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_055968_00",
+   "weight": 2.3755656108597285,
+   "block": 127
+  },
+  {
+   "image_id": "frame_frame_042450_00",
+   "weight": 2.3755656108597285,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_065431_00",
+   "weight": 2.3755656108597285,
+   "block": 143
+  },
+  {
+   "image_id": "frame_frame_091645_00",
+   "weight": 2.3755656108597285,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_037220_00",
+   "weight": 2.3755656108597285,
+   "block": 85
+  },
+  {
+   "image_id": "frame_frame_037298_00",
+   "weight": 2.3755656108597285,
+   "block": 85
+  },
+  {
+   "image_id": "frame_frame_112904_00",
+   "weight": 2.3755656108597285,
+   "block": 241
+  },
+  {
+   "image_id": "frame_frame_114275_00",
+   "weight": 2.3755656108597285,
+   "block": 247
+  },
+  {
+   "image_id": "frame_frame_018018_00",
+   "weight": 1.2533333333333334,
+   "block": 43
+  },
+  {
+   "image_id": "frame_frame_134811_00",
+   "weight": 2.3755656108597285,
+   "block": 314
+  },
+  {
+   "image_id": "frame_frame_126715_00",
+   "weight": 2.3755656108597285,
+   "block": 289
+  },
+  {
+   "image_id": "frame_frame_016694_00",
+   "weight": 2.3755656108597285,
+   "block": 38
+  },
+  {
+   "image_id": "frame_frame_055892_00",
+   "weight": 2.3755656108597285,
+   "block": 127
+  },
+  {
+   "image_id": "frame_frame_038906_00",
+   "weight": 1.2533333333333334,
+   "block": 88
+  },
+  {
+   "image_id": "frame_frame_112451_00",
+   "weight": 2.3755656108597285,
+   "block": 239
+  },
+  {
+   "image_id": "frame_frame_057815_00",
+   "weight": 1.2533333333333334,
+   "block": 132
+  },
+  {
+   "image_id": "frame_frame_003410_00",
+   "weight": 1.2533333333333334,
+   "block": 3
+  },
+  {
+   "image_id": "frame_frame_028391_00",
+   "weight": 1.0,
+   "block": 61
+  },
+  {
+   "image_id": "frame_frame_111202_00",
+   "weight": 1.2533333333333334,
+   "block": 237
+  },
+  {
+   "image_id": "frame_frame_057765_00",
+   "weight": 2.3755656108597285,
+   "block": 132
+  },
+  {
+   "image_id": "frame_frame_070506_00",
+   "weight": 1.2533333333333334,
+   "block": 151
+  },
+  {
+   "image_id": "frame_frame_107313_00",
+   "weight": 1.0,
+   "block": 225
+  },
+  {
+   "image_id": "frame_frame_016564_00",
+   "weight": 2.3755656108597285,
+   "block": 38
+  },
+  {
+   "image_id": "frame_frame_065404_00",
+   "weight": 1.2533333333333334,
+   "block": 143
+  },
+  {
+   "image_id": "frame_frame_028433_00",
+   "weight": 2.3755656108597285,
+   "block": 61
+  },
+  {
+   "image_id": "frame_frame_042131_00",
+   "weight": 2.3755656108597285,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_132298_00",
+   "weight": 1.2533333333333334,
+   "block": 307
+  },
+  {
+   "image_id": "frame_frame_112466_00",
+   "weight": 2.3755656108597285,
+   "block": 239
+  },
+  {
+   "image_id": "frame_frame_112408_00",
+   "weight": 1.2533333333333334,
+   "block": 239
+  },
+  {
+   "image_id": "frame_frame_092456_00",
+   "weight": 2.3755656108597285,
+   "block": 181
+  },
+  {
+   "image_id": "frame_frame_107317_00",
+   "weight": 1.2533333333333334,
+   "block": 225
+  },
+  {
+   "image_id": "frame_frame_112281_00",
+   "weight": 2.3755656108597285,
+   "block": 239
+  },
+  {
+   "image_id": "frame_frame_111279_00",
+   "weight": 1.2533333333333334,
+   "block": 237
+  },
+  {
+   "image_id": "frame_frame_040002_00",
+   "weight": 2.3755656108597285,
+   "block": 91
+  },
+  {
+   "image_id": "frame_frame_126950_00",
+   "weight": 2.3755656108597285,
+   "block": 289
+  },
+  {
+   "image_id": "frame_frame_042134_00",
+   "weight": 1.2533333333333334,
+   "block": 96
+  },
+  {
+   "image_id": "frame_frame_037510_00",
+   "weight": 1.2533333333333334,
+   "block": 85
+  }
+ ]
+}
